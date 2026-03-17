@@ -1,0 +1,99 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<style>
+.post-wrapper{
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.post-card{
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.post-title{
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-control, .form-select{
+    border-radius: 10px;
+    padding: 12px;
+}
+
+textarea{
+    resize: none;
+    height: 120px;
+}
+
+.btn-post{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+</style>
+
+<div class="post-wrapper">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="post-card">
+
+<h3 class="post-title">🚀 Post a Job</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="form-floating mb-3">
+        {{ form.title }}
+        <label>Job Title</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        {{ form.company }}
+        <label>Company</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        {{ form.location }}
+        <label>Location</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        {{ form.salary }}
+        <label>Salary</label>
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-semibold mb-1">Job Type</label>
+        {{ form.job_type }}
+    </div>
+
+    <div class="form-floating mb-3">
+        {{ form.description }}
+        <label>Description</label>
+    </div>
+
+    <button type="submit" class="btn btn-dark btn-post">
+        Post Job
+    </button>
+
+</form>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

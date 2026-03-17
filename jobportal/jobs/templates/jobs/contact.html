@@ -1,0 +1,89 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<style>
+.contact-wrapper{
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.contact-card{
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.contact-title{
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-control{
+    border-radius: 10px;
+    padding: 12px;
+}
+
+textarea{
+    resize: none;
+    height: 120px;
+}
+
+.btn-contact{
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    width: 100%;
+}
+</style>
+
+<div class="contact-wrapper">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="contact-card">
+
+<h3 class="contact-title">📩 Contact Us</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="form-floating mb-3">
+        <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+        <label>Your Name</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+        <label>Email Address</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+        <label>Subject</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <textarea name="message" class="form-control" placeholder="Message"></textarea>
+        <label>Your Message</label>
+    </div>
+
+    <button class="btn btn-dark btn-contact">
+        Send Message
+    </button>
+
+</form>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

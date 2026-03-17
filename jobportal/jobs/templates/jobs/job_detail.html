@@ -1,0 +1,105 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<style>
+.detail-wrapper{
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.detail-card{
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.job-title{
+    font-weight: 700;
+}
+
+.job-meta{
+    color: #6c757d;
+}
+
+.badge{
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+.job-desc{
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.btn-custom{
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 600;
+}
+
+.detail-card:hover{
+    transform: translateY(-4px);
+    transition: 0.25s ease;
+}
+</style>
+
+<div class="detail-wrapper">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+<div class="detail-card">
+
+<!-- Title -->
+<h3 class="job-title mb-1">{{ job.title }}</h3>
+<p class="job-meta mb-3">{{ job.company }} • {{ job.location }}</p>
+
+<!-- Badges -->
+<div class="mb-3">
+    <span class="badge bg-dark me-2">{{ job.job_type }}</span>
+    <span class="badge bg-success">₹ {{ job.salary }}</span>
+</div>
+
+<hr>
+
+<!-- Info -->
+<div class="mb-3 small text-muted">
+    <p><strong>Company:</strong> {{ job.company }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Posted by:</strong> {{ job.posted_by }}</p>
+</div>
+
+<!-- Description -->
+<h5 class="fw-semibold mb-2">Job Description</h5>
+<div class="job-desc mb-4">
+    {{ job.description }}
+</div>
+
+<!-- Buttons -->
+<div class="d-flex gap-2">
+
+<a href="{% url 'apply_job' job.id %}" 
+class="btn btn-dark btn-custom flex-fill">
+Apply Now
+</a>
+
+<a href="{% url 'home' %}" 
+class="btn btn-outline-secondary btn-custom">
+Back
+</a>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

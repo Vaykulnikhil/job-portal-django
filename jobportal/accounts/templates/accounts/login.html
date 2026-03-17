@@ -1,0 +1,84 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<style>
+.login-wrapper{
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.login-card{
+    background: #fff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.login-title{
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-control{
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.btn-login{
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.extra-links{
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+
+<div class="login-wrapper">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-md-5">
+
+<div class="login-card">
+
+<h3 class="login-title">🔑 Login</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <input type="text" name="username" class="form-control" placeholder="Username" required>
+    </div>
+
+    <div class="mb-3">
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+    </div>
+
+    <button type="submit" class="btn btn-dark btn-login">
+        Login
+    </button>
+
+</form>
+
+<div class="extra-links">
+    <p class="mt-3">
+        Don't have an account? 
+        <a href="{% url 'signup' %}" class="fw-semibold">Sign up</a>
+    </p>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

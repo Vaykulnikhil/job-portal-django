@@ -1,0 +1,69 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">My Applications</h3>
+</div>
+
+{% if applications %}
+
+<div class="row g-4">
+
+{% for app in applications %}
+<div class="col-md-6 col-lg-4">
+
+<div class="card border-0 shadow-sm h-100 p-3 hover-card">
+
+    <div class="d-flex justify-content-between align-items-start">
+        <h5 class="fw-semibold mb-1">{{ app.job.title }}</h5>
+        
+        {% if app.status == "Applied" %}
+            <span class="badge bg-primary">{{ app.status }}</span>
+        {% elif app.status == "Reviewed" %}
+            <span class="badge bg-warning text-dark">{{ app.status }}</span>
+        {% elif app.status == "Interview" %}
+            <span class="badge bg-info text-dark">{{ app.status }}</span>
+        {% elif app.status == "Rejected" %}
+            <span class="badge bg-danger">{{ app.status }}</span>
+        {% else %}
+            <span class="badge bg-success">{{ app.status }}</span>
+        {% endif %}
+    </div>
+
+    <p class="text-muted mb-2">{{ app.job.company }}</p>
+    <p class="text-muted small mb-3">{{ app.job.location }}</p>
+
+    <a href="{% url 'job_detail' app.job.id %}" 
+       class="btn btn-outline-dark btn-sm mt-auto">
+        View Details
+    </a>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="text-center mt-5">
+    <h5 class="text-muted mb-3">No Applications Yet</h5>
+    <p class="text-muted">Start applying to jobs to see them here.</p>
+    <a href="{% url 'home' %}" class="btn btn-dark">Browse Jobs</a>
+</div>
+
+{% endif %}
+
+<style>
+.hover-card {
+    transition: 0.25s ease;
+}
+.hover-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+</style>
+
+{% endblock %}
